@@ -4,20 +4,23 @@
 
 ---
 
-## [v0.1.0] - 预览版（即将发布）
+## [v0.1.0] - 2026-12-02
 
-### ✨ 核心协议与代理内核
-- 新增 **Shadowsocks 2022（SIP022 / SIP023）** 完整支持：支持 `2022-blake3-aes-128-gcm`、`2022-blake3-aes-256-gcm`、`2022-blake3-chacha20-poly1305`，支持 TCP 流防重放/请求盐绑定、UDP 独立头加密及多用户扩展身份头（EIH）。
-- 新增 **AnyTLS** 完整客户端支持：支持连接池复用、uTLS 指纹伪装、SHA-256 证书指纹固定与 SagerNet UDP-over-TCP v2 隧道。
-- 新增 **VLESS REALITY / XTLS Vision** 与 **Hysteria2**（QUIC + 端口跳跃 + Salamander 混淆）。
-- 新增 **原生代理链编排**：支持多跳串联、故障转移与负载均衡。
+### ✨ 核心协议与传输层（11 大原生协议）
+- 新增 **TUIC v5** 完整支持：QUIC + TLS + ALPN `h3`、ExportKeyingMaterial 认证、流式 Connect、Native Datagram / QUIC Stream 分片重组 UDP 中继与连接复用。
+- 新增 **WireGuard（含 Cloudflare WARP 兼容）**：内置用户态 wireguard-go + gVisor 协议栈隧道，无需系统特权即可作为出站代理转发 TCP/UDP，并支持 3 字节 `reserved` 字段改写。
+- 新增 **Shadowsocks 2022（SIP022 / SIP023）**：支持 `2022-blake3-aes-128-gcm`、`2022-blake3-aes-256-gcm`、`2022-blake3-chacha20-poly1305`，含请求盐防重放、UDP 独立头加密与多用户 EIH。
+- 新增 **AnyTLS** 完整客户端：连接池复用、uTLS 指纹伪装、SHA-256 证书指纹固定与 SagerNet UoT v2 隧道。
+- 完善 **VLESS REALITY / XTLS Vision**、**Hysteria2（QUIC + mport + Salamander）**、**VMess（补齐 UDP CMD=0x02）**、**Trojan**、**gRPC / HTTPUpgrade** 传输层以及原生多跳代理链（串联 / 故障转移 / 均衡）。
 
-### 🎯 分流规则与订阅生态
-- 新增 **Mihomo `.mrs` 原生二进制规则集解码引擎**，支持 `domain`（LOUDS Succinct Trie）与 `ipcidr`（有序 IPv4/IPv6 区间表）格式与 `no-resolve` 语义。
-- 新增 **Clash `type: inline` 规则提供者**原位展开支持。
-- 支持五模式统一切换（分流 / 代理 / 全局 / TUN / 直连）与 PAC 智能旁路、Windows WinTun 接管。
+### 🧩 Shadowrocket 插件生态与抓包调试
+- 新增 **`[Script]` JS 脚本运行时**（基于 goja）：支持 `http-request`、`http-response` 与 `cron` 定时任务，完整注入 `$request`、`$response`、`$done`、`$persistentStore`、`$httpClient`、`$notification`、`setTimeout` 与 `$argument`。
+- 新增 **`[Map Local]` 本地文件与内联响应映射**，支持状态码、响应头、Content-Type 与 Base64 / Data URL 负载。
+- 升级 **双向重写矩阵**：支持 Shadowrocket `[Header Rewrite]`（含 `header-replace-regex`）、`[Body Rewrite]`（透明解压 gzip/deflate/br 并重写请求/响应体）与 `[URL Rewrite] ... header` 透明改写。
+- 新增 **抓包 HAR 1.2 导出**：支持一键导出标准 `.har` 归档至下载目录，配合 cURL 复制与本地重放完成全链路调试。
 
-### 🖥 桌面界面与抓包调试
-- 订阅卡片支持分组折叠展开、节点协议徽章实时区分展示及批量测速。
-- 分流日志支持请求地址完整展示、展开详情，以及一键将目标域名、`*.根域名` 或进程规则置顶加入分流列表并自动去重。
-- 抓包与 MITM 模块重构为三段式局部滚动布局，支持 HTTPS MITM 解密、URL Rewrite 重写、cURL 导出、请求重放与 Wi-Fi 场景自动路由。
+### 🌐 高级 DNS、规则集与节点体验
+- 新增 **DoQ（DNS over QUIC, `quic://`, RFC 9250）** 支持，补齐 DoH / DoT / DoQ / UDP 四协议竞速与逐域名策略分流（兼容 Shadowrocket `[Host] *.domain = server:...` 与 Clash `dns.nameserver-policy`）。
+- 升级 **本地 Hosts**：支持 `*.dev.local` 通配符、CNAME 递归解析（含防环保护）与一键清空 DNS 缓存。
+- 新增 **Mihomo `.mrs` 原生二进制规则集解码引擎**、`Clash type: inline` 规则展开、Shadowrocket `RULE-SET` / `DOMAIN-SET` / `bypass-tun` / `policy-regex-filter` / `include-other-group` 与 `REJECT-*` 动作规范化。
+- 新增 **节点二维码图片识别导入**（PNG / JPG / GIF 扫码导入）与 **自定义节点参数内联编辑**；优化仪表盘一屏紧凑布局（连通性并排显示、策略组卡内独立滚动）。
