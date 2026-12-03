@@ -4,6 +4,25 @@
 
 ---
 
+## [v0.2.0] - 2026-12-03
+
+### ✨ 核心协议、传输插件与自动多跳
+- 新增 **XHTTP（SplitHTTP）**、**SSH 代理**（支持连接池复用与空闲/关闭清理）、**Shadowsocks `simple-obfs`（HTTP/TLS）与 `v2ray-plugin`** 传输插件及 **TLS ClientHello Fragment 分片**，全面对齐 12 大原生协议与传输栈。
+- 新增节点级 **`underlying-proxy` / `dialer-proxy` 自动多跳链路**（兼容链式节点 Fragment 与 `skip-cert-verify`）、`udp-relay=false` 策略控制与 Clash YAML 传输字段兼容。
+
+### 🎯 复合规则引擎与纯 Go MMDB 离线识别
+- 对齐 Shadowrocket **`AND` / `OR` / `NOT` 复合逻辑规则**，以及 `url-test` / `fallback` / `load-balance` / 正则过滤策略组扩展。
+- 内置纯 Go MaxMind DB 解析器，原生支持 **`GEOIP` 国家代码**与 **`IP-ASN` ASN 号识别**（含节点指针边界与溢出防护），并完善规则层 **`REJECT-TINYGIF` / `REJECT-NO-DROP` / `REJECT-DROP`** 响应策略。
+
+### 🧩 高级 DNS、MITM CA 与脚本运行时
+- 新增 DNS **`always-real-ip`** 选项与 MITM **`hostname-disabled`** 排除列表；支持 **RSA / ECDSA MITM CA `.p12` 导入导出**，配置热重载时自动清理 `leafCache`。
+- `[Script]` JS 引擎新增 **二进制请求/响应体（`$request.bodyBytes` / `$response.bodyBytes`）**、脚本事件类型分派与 **原生系统通知**。
+
+### 📊 可观测性与界面体验
+- 新增 **持久化流量统计、连接方案快照与节点流量排行**，优化模块参数内联编辑、高级节点参数面板及多配置方案切换体验。
+
+---
+
 ## [v0.1.0] - 2026-12-02
 
 ### ✨ 核心协议与传输层（11 大原生协议）
